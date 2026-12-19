@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>قِمّة | طريقك نحو القمة يبدأ بخطوة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+/* ===== الأساسيات ===== */
+:root{--mocha:#8A6552;--dark:#3B2A22;--denim:#4C6A8C;--denim-tint:#DCE5EF;--cream:#F4EBDD;--cream-deep:#EADBC6;--text:#5E4538}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'IBM Plex Sans Arabic',sans-serif;color:var(--dark);background:#fff}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+h1,h2,h3,p,ul,figure{margin:0}
+ul{padding:0;list-style:none}
+.section{padding:88px 120px}
+.white{background:#fff}
+.cream{background:var(--cream)}
+.grid{display:grid;gap:32px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+.gap24{gap:24px}.gap28{gap:28px}.gap32{gap:32px}.gap48{gap:48px}
+.sec-head{text-align:center;margin-bottom:48px}
+.sec-head h2,.why-text h2{font-size:36px;font-weight:700}
+.bar{display:block;width:64px;height:4px;background:var(--mocha);margin:14px auto 0;border-radius:2px}
+.bar.start{margin:0}
+.more{font-size:15px;font-weight:700;color:var(--denim)}
+.more:hover{text-decoration:underline}
+
+/* ===== 1. النافبار ===== */
+.navbar{background:var(--mocha);padding:14px 56px;display:flex;align-items:center;justify-content:space-between;gap:24px;animation:slideDown .7s ease both}
+.nav-start{display:flex;align-items:center;gap:16px}
+.home-btn{display:flex;width:44px;height:44px;align-items:center;justify-content:center;border-radius:50%;background:var(--cream);color:var(--mocha);transition:transform .3s}
+.home-btn:hover{transform:rotate(-12deg) scale(1.1)}
+.search-box{display:flex;align-items:center;gap:8px;background:var(--cream);color:var(--mocha);border-radius:22px;padding:0 16px;height:44px;width:240px;transition:box-shadow .3s}
+.search-box:focus-within{box-shadow:0 0 0 3px var(--denim-tint)}
+.search-box input{border:0;outline:0;background:transparent;font:inherit;font-size:15px;color:var(--dark);width:100%}
+.nav-links{display:flex;align-items:center;gap:30px;font-size:16px;font-weight:600;color:var(--cream)}
+.nav-links a{position:relative;padding:6px 2px}
+.nav-links a::after{content:"";position:absolute;right:0;bottom:0;height:2px;width:0;background:var(--cream);transition:width .25s}
+.nav-links a:hover::after{width:100%}
+
+/* ===== 2. Hero ===== */
+.hero{height:600px;background:var(--denim) url(images/hero-bg.png) center/cover no-repeat;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 200px}
+.hero-content{display:flex;flex-direction:column;align-items:center;gap:22px}
+.hero h1{font-size:64px;line-height:1.25;font-weight:700;color:#fff;animation:fadeUp .9s .15s ease both}
+.hero p{max-width:760px;font-size:20px;line-height:1.9;color:var(--cream);animation:fadeUp .9s .35s ease both}
+.hero-btns{display:flex;gap:16px;margin-top:10px;animation:fadeUp .9s .55s ease both}
+.btn{font-size:17px;font-weight:600;padding:14px 34px;border-radius:12px;transition:transform .3s,background .3s,box-shadow .3s}
+.btn-light{background:var(--cream);color:var(--dark)}
+.btn-light:hover{background:var(--denim-tint);transform:translateY(-3px)}
+.btn-brown{background:var(--mocha);color:#fff;animation:pulse 2.2s ease-out infinite}
+.btn-brown:hover{background:var(--denim);box-shadow:0 8px 18px rgba(0,0,0,.3);animation:none}
+
+/* ===== 3. الترحيب ===== */
+.welcome-card{border:1.5px solid var(--mocha);border-radius:16px;padding:36px 28px;background:#fff;display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;transition:transform .3s,box-shadow .3s,background .3s}
+.welcome-card:hover{transform:translateY(-10px);box-shadow:0 14px 28px rgba(59,42,34,.18);background:var(--cream)}
+.welcome-card .ico{width:64px;height:64px;border-radius:50%;background:var(--mocha);color:#fff;display:flex;align-items:center;justify-content:center;transition:transform .6s}
+.welcome-card:hover .ico{transform:rotate(360deg)}
+.welcome-card h3{font-size:22px;font-weight:700}
+.welcome-card p{font-size:16px;line-height:1.9;color:var(--text)}
+
+/* ===== 4. كيف تعمل قِمّة ===== */
+.step{border:1.5px solid var(--mocha);border-radius:14px;overflow:hidden;background:#fff;display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s}
+.step:hover{transform:translateY(-6px);box-shadow:0 14px 28px rgba(59,42,34,.18)}
+.step-img{position:relative;height:200px;overflow:hidden}
+.step-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.step:hover .step-img img{transform:scale(1.1)}
+.step-img .overlay{background:rgba(59,42,34,.7);align-items:center;justify-content:center}
+.step:hover .overlay{opacity:1}
+.overlay{position:absolute;inset:0;display:flex;flex-direction:column;opacity:0;transition:opacity .25s}
+.round-btns{display:flex;gap:12px}
+.round{width:42px;height:42px;border-radius:50%;background:var(--cream);color:var(--mocha);display:flex;align-items:center;justify-content:center;transition:transform .3s,background .3s,color .3s}
+.round:hover{background:var(--mocha);color:var(--cream);transform:translateY(-2px)}
+.step:hover .round{animation:pop .4s ease both}
+.step-body{padding:0 22px 26px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px}
+.step-no{width:38px;height:38px;border-radius:50%;background:var(--mocha);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:-19px;border:3px solid #fff;position:relative}
+.step h3{font-size:20px;font-weight:700}
+.step p{font-size:15px;line-height:1.85;color:var(--text)}
+
+/* ===== 5. ماذا نقدم ===== */
+.offer{position:relative;overflow:hidden;border:1.5px solid var(--mocha);border-radius:14px;padding:26px 24px;background:#fff;display:flex;flex-direction:column;gap:10px;min-height:150px}
+.offer::before{content:"";position:absolute;top:0;bottom:0;right:0;width:0;background:var(--denim-tint);transition:width .35s}
+.offer:hover::before{width:100%}
+.offer>*{position:relative}
+.offer-top{display:flex;align-items:center;gap:12px;color:var(--denim)}
+.offer-top svg{transition:transform .3s}
+.offer:hover .offer-top svg{transform:scale(1.2)}
+.offer h3{font-size:19px;font-weight:700;color:var(--dark);transition:color .3s}
+.offer:hover h3{color:var(--denim)}
+.offer p{font-size:15px;line-height:1.85;color:var(--text)}
+
+/* ===== 6. لماذا قِمّة ===== */
+.why{display:flex;align-items:center;gap:72px}
+.why-text{flex:1;display:flex;flex-direction:column;gap:22px}
+.why-text p{font-size:17px;line-height:2;color:var(--text)}
+.why-text ul{display:flex;flex-direction:column;gap:14px}
+.why-text li{display:flex;align-items:center;gap:12px;font-size:17px;font-weight:600;transition:transform .3s}
+.why-text li:hover{transform:translateX(-8px)}
+.ck{width:28px;height:28px;border-radius:50%;background:var(--denim);color:#fff;display:flex;align-items:center;justify-content:center;flex:none;transition:background .3s}
+.why-text li:hover .ck{background:var(--mocha)}
+.why-img{flex:none;width:460px;display:flex;flex-direction:column;align-items:center;gap:18px}
+.why-img img{width:460px;height:360px;object-fit:cover;border-radius:18px}
+.dots{display:flex;gap:10px}
+.dots span{width:12px;height:12px;border-radius:50%;background:#C9B7A5;transition:transform .2s,background .2s}
+.dots span.on{background:var(--mocha)}
+.dots span:hover{background:var(--denim);transform:scale(1.3)}
+
+/* ===== 7. الإحصائيات ===== */
+.stats{background:var(--denim) url(images/stats-bg.png) center/cover no-repeat;padding:84px 120px}
+.stat{display:flex;flex-direction:column;align-items:center;gap:8px;background:rgba(244,235,221,.96);border-radius:16px;padding:30px 16px;text-align:center;color:var(--mocha);transition:transform .3s,background .3s}
+.stat:hover{transform:scale(1.06);background:#fff}
+.num{font-size:46px;font-weight:700;color:var(--dark);line-height:1.1;transition:color .3s}
+.stat:hover .num{color:var(--mocha)}
+.lbl{font-size:16px;font-weight:600;color:var(--text)}
+
+/* ===== 8. الباقات ===== */
+.plans{max-width:1080px;margin:0 auto}
+.plan{position:relative;overflow:hidden;border:1.5px solid var(--mocha);border-radius:16px;padding:32px 24px;background:#fff;display:flex;flex-direction:column;align-items:center;gap:18px}
+.plan::before{content:"";position:absolute;top:0;right:0;left:0;height:0;background:var(--denim-tint);transition:height .35s}
+.plan:hover::before{height:100%}
+.plan>*{position:relative}
+.plan-name{font-size:15px;font-weight:700;letter-spacing:.5px;color:var(--denim);transition:color .3s}
+.plan:hover .plan-name{color:var(--mocha)}
+.price-circle{width:112px;height:112px;border-radius:50%;border:2px solid var(--mocha);display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--cream);transition:transform .3s}
+.plan:hover .price-circle{transform:scale(1.1)}
+.price-circle b{font-size:26px}
+.price-circle span{font-size:13px;color:var(--text)}
+.plan ul{display:flex;flex-direction:column;gap:12px;text-align:center;font-size:15px;font-weight:600}
+.plan-btn{margin-top:6px;border:1.5px solid var(--mocha);border-radius:10px;padding:10px 28px;font-size:15px;font-weight:700;transition:background .3s,color .3s}
+.plan-btn:hover{background:var(--mocha);color:#fff}
+
+/* ===== 9. ركن اليوم ===== */
+.voices{background:var(--mocha) url(images/testimonials-bg.png) center/cover no-repeat;padding:80px 120px}
+.voices .grid{max-width:1000px;margin:0 auto}
+.voice{display:flex;align-items:flex-start;gap:20px;background:var(--cream);border-radius:16px;padding:28px;transition:transform .3s,box-shadow .3s}
+.voice:hover{transform:rotate(-1.5deg) translateY(-4px);box-shadow:0 12px 24px rgba(0,0,0,.25)}
+.v-ico{flex:none;width:72px;height:72px;border-radius:50%;background:var(--denim);color:var(--cream);display:flex;align-items:center;justify-content:center;transition:background .3s}
+.voice:hover .v-ico{background:var(--mocha)}
+.voice h3{font-size:19px;font-weight:700}
+.voice span{display:block;font-size:14px;font-weight:700;color:var(--denim);margin-top:6px}
+.voice p{margin-top:12px;font-size:15px;line-height:1.9;color:var(--text)}
+
+/* ===== 10. يومك مع قِمّة ===== */
+.sec-sub{text-align:center;font-size:17px;color:var(--text);margin:-28px auto 40px;max-width:640px;line-height:1.9}
+.days{max-width:960px;margin:0 auto}
+.day-card{background:var(--cream-deep);border:1.5px solid var(--cream-deep);border-radius:14px;padding:16px 16px 22px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;transition:background .3s,border-color .3s}
+.day-card:hover{background:var(--mocha);border-color:var(--mocha)}
+.scene{position:relative;width:100%;height:200px;border-radius:10px;overflow:hidden}
+.scene img{width:100%;height:100%;object-fit:cover}
+.scene:hover .overlay{opacity:1}
+.scene .overlay{background:rgba(76,106,140,.85);align-items:flex-start;justify-content:flex-start}
+.v-btns{display:flex;flex-direction:column;gap:10px;margin:14px 14px 0 auto}
+.v-btns .round{width:38px;height:38px}
+.scene:hover .round{animation:pop .4s ease both}
+.day-card h3{font-size:20px;font-weight:700;transition:color .3s}
+.day-card p{font-size:14px;font-weight:700;color:var(--denim);line-height:1.7;transition:color .3s}
+.day-card:hover h3,.day-card:hover p{color:var(--cream)}
+
+/* ===== 11. المقالات ===== */
+.news{border:1.5px solid var(--mocha);border-radius:14px;padding:16px 16px 24px;background:#fff;display:flex;flex-direction:column;gap:12px;text-align:center;transition:border-color .3s,box-shadow .3s}
+.news:hover{border-color:var(--denim);box-shadow:0 0 0 3px var(--denim-tint)}
+.news-img{height:190px;border-radius:10px;overflow:hidden}
+.news-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.news:hover .news-img img{transform:scale(1.12)}
+.meta{display:flex;justify-content:center;gap:16px;font-size:13px;font-weight:600;color:var(--text)}
+.news h3{font-size:19px;font-weight:700}
+.news:hover h3{text-decoration:underline}
+.news p{font-size:15px;line-height:1.85;color:var(--text)}
+
+/* ===== 12. الفوتر ===== */
+.footer{background:var(--cream-deep);padding:56px 120px 32px;display:flex;flex-direction:column;align-items:center;gap:24px}
+.footer img{width:200px;height:130px;object-fit:cover;border-radius:12px}
+.socials{display:flex;gap:14px}
+.socials a{width:48px;height:48px;border-radius:50%;background:var(--mocha);color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;transition:transform .3s,background .3s}
+.socials a:hover{background:var(--denim);transform:translateY(-5px)}
+.footer p{font-size:14px;font-weight:600;color:var(--text)}
+
+/* ===== الحركات ===== */
+@keyframes fadeUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes slideDown{from{opacity:0;transform:translateY(-30px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(.5)}to{opacity:1;transform:none}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(244,235,221,.55)}100%{box-shadow:0 0 0 16px rgba(244,235,221,0)}}
+@supports (animation-timeline:view()){.reveal{animation:fadeUp linear both;animation-timeline:view();animation-range:entry 0% entry 40%}}
+@media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
+</style>
+</head>
+<body id="top">
+
+<!-- 1. النافبار -->
+<header class="navbar">
+  <div class="nav-start">
+    <a class="home-btn" href="#top" aria-label="الرئيسية"><svg class="" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg></a>
+    <label class="search-box"><svg class="" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM21 21l-5-5"/></svg><input type="search" placeholder="ابحث في قِمّة" aria-label="بحث"></label>
+  </div>
+  <nav class="nav-links">
+    <a href="#home">الرئيسية</a>
+    <a href="#about">من نحن</a>
+    <a href="#portfolio">كيف نعمل</a>
+    <a href="#services">خدماتنا</a>
+    <a href="#prices">الباقات</a>
+    <a href="#day">يومك</a>
+    <a href="#blog">المدونة</a>
+    <a href="#contact">تواصل معنا</a>
+  </nav>
+</header>
+
+<!-- 2. Hero -->
+<section id="home" class="hero">
+  <div class="hero-content">
+    <h1>طريقك نحو القمة يبدأ بخطوة</h1>
+    <p>في قِمّة نقسّم هدفك الكبير إلى 12 مرحلة، مرحلة لكل شهر، وتتقدّم نحوه خطوة بخطوة. قِمّة ليست عن أن تصل بسرعة، بل عن ألّا تتوقف مهما تغيّر الطريق.</p>
+    <div class="hero-btns"><a class="btn btn-light" href="#about">اعرف أكثر</a><a class="btn btn-brown" href="#prices">ابدأ الآن</a></div>
+  </div>
+</section>
+
+<!-- 3. أهلًا بك -->
+<section id="about" class="section white">
+  <div class="sec-head reveal"><h2>أهلًا بك في قِمّة</h2><span class="bar"></span></div>
+  <div class="grid g3 reveal">
+    <article class="welcome-card"><div class="ico"><svg class="" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></div><h3>طمأنينة وذكر</h3><p>رفيق هادئ يبدأ معك يومك بالأذكار والورد، فتكمل الطريق مطمئنًا حتى لو تعثّرت.</p><a class="more" href="#services">اقرأ المزيد</a></article>
+    <article class="welcome-card"><div class="ico"><svg class="" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"/></svg></div><h3>تنظيم الوقت</h3><p>خطة مرنة تُعدَّل متى احتجت، لأن التأخر لا يعني الفشل، بل ربما تحتاج إلى تغيير الطريق.</p><a class="more" href="#services">اقرأ المزيد</a></article>
+    <article class="welcome-card"><div class="ico"><svg class="" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.4-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.6-9 9-9 9z"/></svg></div><h3>طاقة إيجابية</h3><p>عبارات تذكّرك أن القليل الدائم خير من الكثير المنقطع، وأن خطوة اليوم تقرّبك من حلمك.</p><a class="more" href="#services">اقرأ المزيد</a></article>
+  </div>
+</section>
+
+<!-- 4. كيف تعمل قِمّة -->
+<section id="portfolio" class="section cream">
+  <div class="sec-head reveal"><h2>كيف تعمل قِمّة</h2><span class="bar"></span></div>
+  <div class="grid g3 gap24 reveal">
+    <article class="step">
+      <div class="step-img"><img src="images/gallery-6-monthly-goals.png" alt="اكتب هدفك"><div class="overlay"><div class="round-btns"><a class="round" href="#portfolio" aria-label="أضف إلى المفضلة"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.4-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.6-9 9-9 9z"/></svg></a><a class="round" href="#portfolio" aria-label="عرض الخطوة"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg></a></div></div></div>
+      <div class="step-body"><span class="step-no">1</span><h3>اكتب هدفك</h3><p>ابدأ بهدف واحد واضح لهذا العام، بجملة بسيطة تعبّر عمّا تريد الوصول إليه.</p></div>
+    </article>
+    <article class="step">
+      <div class="step-img"><img src="images/why-choose.png" alt="قسّم هدفك إلى 12 مرحلة"><div class="overlay"><div class="round-btns"><a class="round" href="#portfolio" aria-label="أضف إلى المفضلة"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.4-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.6-9 9-9 9z"/></svg></a><a class="round" href="#portfolio" aria-label="عرض الخطوة"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg></a></div></div></div>
+      <div class="step-body"><span class="step-no">2</span><h3>قسّم هدفك إلى 12 مرحلة</h3><p>تتحوّل سنتك إلى جبل من 12 مرحلة، مرحلة لكل شهر، فتعرف أين أنت وإلى أين تتجه.</p></div>
+    </article>
+    <article class="step">
+      <div class="step-img"><img src="images/gallery-3-weekly-planner.png" alt="خطة شهرية وأسبوعية"><div class="overlay"><div class="round-btns"><a class="round" href="#portfolio" aria-label="أضف إلى المفضلة"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.4-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.6-9 9-9 9z"/></svg></a><a class="round" href="#portfolio" aria-label="عرض الخطوة"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg></a></div></div></div>
+      <div class="step-body"><span class="step-no">3</span><h3>خطة شهرية وأسبوعية</h3><p>تتحول كل مرحلة إلى خطوات أسبوعية تعدّلها متى احتجت دون أن تفقد الصورة الكاملة.</p></div>
+    </article>
+    <article class="step">
+      <div class="step-img"><img src="images/gallery-4-priorities.png" alt="مهام يومك"><div class="overlay"><div class="round-btns"><a class="round" href="#portfolio" aria-label="أضف إلى المفضلة"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.4-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.6-9 9-9 9z"/></svg></a><a class="round" href="#portfolio" aria-label="عرض الخطوة"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg></a></div></div></div>
+      <div class="step-body"><span class="step-no">4</span><h3>مهام يومك</h3><p>ثلاث مهام تكفي ليوم موفّق، ترتّبها حسب الأولوية فلا تتشتت.</p></div>
+    </article>
+    <article class="step">
+      <div class="step-img"><img src="images/gallery-1-morning-adhkar.png" alt="أذكارك وورد يومك"><div class="overlay"><div class="round-btns"><a class="round" href="#portfolio" aria-label="أضف إلى المفضلة"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.4-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.6-9 9-9 9z"/></svg></a><a class="round" href="#portfolio" aria-label="عرض الخطوة"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg></a></div></div></div>
+      <div class="step-body"><span class="step-no">5</span><h3>أذكارك وورد يومك</h3><p>ركن هادئ للأذكار والورد يبدأ معك يومك بطمأنينة.</p></div>
+    </article>
+    <article class="step">
+      <div class="step-img"><img src="images/gallery-5-daily-phrase.png" alt="عبارة تحفّزك"><div class="overlay"><div class="round-btns"><a class="round" href="#portfolio" aria-label="أضف إلى المفضلة"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.4-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.6-9 9-9 9z"/></svg></a><a class="round" href="#portfolio" aria-label="عرض الخطوة"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg></a></div></div></div>
+      <div class="step-body"><span class="step-no">6</span><h3>عبارة تحفّزك</h3><p>كلمة إيجابية قصيرة كل يوم تعيدك إلى هدفك حين يضعف الحماس.</p></div>
+    </article>
+  </div>
+</section>
+
+<!-- 5. ماذا نقدم -->
+<section id="services" class="section white">
+  <div class="sec-head reveal"><h2>ماذا نقدم</h2><span class="bar"></span></div>
+  <div class="grid g3 gap24 reveal">
+    <article class="offer"><div class="offer-top"><svg class="" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/></svg><h3>هدفك جبل بـ12 مرحلة</h3></div><p>نقسّم هدفك السنوي إلى مراحل شهرية بسيطة، لكل شهر مهمة واضحة تقرّبك من القمة.</p></article>
+    <article class="offer"><div class="offer-top"><svg class="" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg><h3>جدول شهري مرن</h3></div><p>عدّل خطتك متى احتجت دون أن تفقد الصورة الكاملة.</p></article>
+    <article class="offer"><div class="offer-top"><svg class="" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM8 7h7"/></svg><h3>ورد وأذكار يومية</h3></div><p>ركن هادئ للورد اليومي وأذكار الصباح والمساء.</p></article>
+    <article class="offer"><div class="offer-top"><svg class="" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"/></svg><h3>تنظيم الوقت</h3></div><p>وزّع مهامك بين الصباح والمساء وأيام الأسبوع بوضوح.</p></article>
+    <article class="offer"><div class="offer-top"><svg class="" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.4-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.6-9 9-9 9z"/></svg><h3>عبارات تحفيزية</h3></div><p>كلمات إيجابية قصيرة تصاحبك في يومك.</p></article>
+    <article class="offer"><div class="offer-top"><svg class="" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><h3>متابعة التقدم</h3></div><p>شاهد ما أنجزته خطوة بخطوة، بهدوء ودون ضغط.</p></article>
+  </div>
+</section>
+
+<!-- 6. لماذا قِمّة -->
+<section class="section cream why">
+  <div class="why-text">
+    <h2>لماذا قِمّة؟</h2><span class="bar start"></span>
+    <p>كل عام نبدأ بأهداف كبيرة وحماس أكبر، ثم يوقفنا أول تعثّر. قِمّة رفيقك الذي يساعدك على المواصلة بدل أن يشعرك بالفشل، فقليل دائم خير من كثير منقطع.</p>
+    <ul>
+      <li><span class="ck"><svg class="" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg></span>جبل من 12 مرحلة، مرحلة لكل شهر</li>
+      <li><span class="ck"><svg class="" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg></span>خطوات سهلة وواضحة لكل شهر</li>
+      <li><span class="ck"><svg class="" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg></span>خطة تتعدل معك متى تغيّر الطريق</li>
+      <li><span class="ck"><svg class="" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg></span>ذكر وهدوء وطاقة إيجابية كل يوم</li>
+    </ul>
+  </div>
+  <div class="why-img"><img src="images/why-choose.png" alt="جبل قِمّة"><div class="dots"><span class="on"></span><span></span><span></span></div></div>
+</section>
+
+<!-- 7. الإحصائيات -->
+<section class="stats">
+  <div class="grid g4 gap24">
+    <div class="stat"><svg class="" viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg><div class="num">12</div><div class="lbl">مرحلة شهرية في السنة</div></div>
+    <div class="stat"><svg class="" viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><div class="num">52</div><div class="lbl">أسبوعًا للمتابعة</div></div>
+    <div class="stat"><svg class="" viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><div class="num">365</div><div class="lbl">يومًا من الإلهام</div></div>
+    <div class="stat"><svg class="" viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/></svg><div class="num">1</div><div class="lbl">هدف، وخطوة كل شهر</div></div>
+  </div>
+</section>
+
+<!-- 8. الباقات -->
+<section id="prices" class="section white">
+  <div class="sec-head reveal"><h2>الباقات</h2><span class="bar"></span></div>
+  <div class="grid g3 gap32 plans reveal">
+    <article class="plan"><div class="plan-name">البداية</div><div class="price-circle"><b>0</b><span>مجانًا</span></div><ul><li>هدف واحد نشط</li><li>عبارات تحفيزية يومية</li><li>أذكار وورد يومي</li></ul><a class="plan-btn" href="#contact">ابدأ مجانًا</a></article>
+    <article class="plan"><div class="plan-name">المثابرة</div><div class="price-circle"><b>19</b><span>ر.س شهريًا</span></div><ul><li>أهداف متعددة</li><li>جدول تنظيم الوقت</li><li>متابعة التقدم</li></ul><a class="plan-btn" href="#contact">اشترك الآن</a></article>
+    <article class="plan"><div class="plan-name">الإنجاز</div><div class="price-circle"><b>149</b><span>ر.س سنويًا</span></div><ul><li>كل مزايا المثابرة</li><li>قوالب قابلة للطباعة</li><li>مراجعة شهرية للخطة</li></ul><a class="plan-btn" href="#contact">اشترك الآن</a></article>
+  </div>
+</section>
+
+<!-- 9. ركن اليوم -->
+<section class="voices">
+  <div class="grid g2 gap48">
+    <article class="voice"><div class="v-ico"><svg class="" viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></div><div><h3>ذكر اليوم</h3><span>ركن الطمأنينة</span><p>سبحان الله وبحمده. ذكر خفيف على اللسان، تردده بين مهامك فتبقى النفس مطمئنة وأنت تنجز.</p></div></article>
+    <article class="voice"><div class="v-ico"><svg class="" viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.4-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.6-9 9-9 9z"/></svg></div><div><h3>تحفيز اليوم</h3><span>ركن الطاقة الإيجابية</span><p>الخطوة الصغيرة التي تكررها كل يوم تصنع فرقًا كبيرًا بعد شهر، فلا تستصغر ما تفعله اليوم.</p></div></article>
+  </div>
+</section>
+
+<!-- 10. يومك مع قِمّة -->
+<section id="day" class="section white">
+  <div class="sec-head reveal"><h2>يومك مع قِمّة</h2><span class="bar"></span></div>
+  <p class="sec-sub reveal">هكذا يبدو يوم عادي مع قِمّة: ثلاث أوقات بسيطة، ولكل وقت مهمة صغيرة.</p>
+  <div class="grid g3 gap32 days reveal">
+    <article class="day-card">
+      <div class="scene"><img src="images/day-1-morning.png" alt="الصباح"><div class="overlay"><div class="v-btns"><a class="round" href="#day" aria-label="الأذكار"><svg class="" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM8 7h7"/></svg></a><a class="round" href="#day" aria-label="المهام"><svg class="" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg></a><a class="round" href="#day" aria-label="الإيجابية"><svg class="" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.4-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.6-9 9-9 9z"/></svg></a></div></div></div>
+      <h3>الصباح</h3><p>أذكار الصباح وتحديد أهم مهام يومك</p>
+    </article>
+    <article class="day-card">
+      <div class="scene"><img src="images/day-2-noon.png" alt="الظهيرة"><div class="overlay"><div class="v-btns"><a class="round" href="#day" aria-label="الأذكار"><svg class="" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM8 7h7"/></svg></a><a class="round" href="#day" aria-label="المهام"><svg class="" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg></a><a class="round" href="#day" aria-label="الإيجابية"><svg class="" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.4-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.6-9 9-9 9z"/></svg></a></div></div></div>
+      <h3>الظهيرة</h3><p>وقت التنفيذ: أنجز الأهم أولًا ثم الأقل أهمية</p>
+    </article>
+    <article class="day-card">
+      <div class="scene"><img src="images/day-3-evening.png" alt="المساء"><div class="overlay"><div class="v-btns"><a class="round" href="#day" aria-label="الأذكار"><svg class="" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM8 7h7"/></svg></a><a class="round" href="#day" aria-label="المهام"><svg class="" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg></a><a class="round" href="#day" aria-label="الإيجابية"><svg class="" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.4-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.6-9 9-9 9z"/></svg></a></div></div></div>
+      <h3>المساء</h3><p>أذكار المساء ومراجعة ما أنجزت بشكر وهدوء</p>
+    </article>
+  </div>
+</section>
+
+<!-- 11. آخر المقالات -->
+<section id="blog" class="section cream">
+  <div class="sec-head reveal"><h2>آخر المقالات</h2><span class="bar"></span></div>
+  <div class="grid g3 gap28 reveal">
+    <article class="news"><div class="news-img"><img src="images/news-1-morning-routine.png" alt="كيف تبدأ يومك بذكر وهدوء"></div><div class="meta"><span>فريق قِمّة</span><span>ديسمبر 2026</span><span>3 دقائق قراءة</span></div><h3>كيف تبدأ يومك بذكر وهدوء</h3><p>روتين صباحي بسيط يمنحك سكينة وتركيزًا قبل أن يبدأ زحام اليوم.</p><a class="more" href="#blog">اقرأ المزيد</a></article>
+    <article class="news"><div class="news-img"><img src="images/news-2-time-tips.png" alt="ثلاث طرق لتنظيم وقتك هذا الأسبوع"></div><div class="meta"><span>فريق قِمّة</span><span>ديسمبر 2026</span><span>3 دقائق قراءة</span></div><h3>ثلاث طرق لتنظيم وقتك هذا الأسبوع</h3><p>أفكار عملية توزّع مهامك بين الأيام دون أن تثقل على نفسك.</p><a class="more" href="#blog">اقرأ المزيد</a></article>
+    <article class="news"><div class="news-img"><img src="images/news-3-positive-words.png" alt="عبارات تقوّيك حين يثقل الطريق"></div><div class="meta"><span>فريق قِمّة</span><span>ديسمبر 2026</span><span>3 دقائق قراءة</span></div><h3>عبارات تقوّيك حين يثقل الطريق</h3><p>كلمات إيجابية قصيرة تعيدك إلى هدفك حين يضعف الحماس.</p><a class="more" href="#blog">اقرأ المزيد</a></article>
+  </div>
+</section>
+
+<!-- 12. الفوتر -->
+<footer id="contact" class="footer">
+  <img src="images/footer.png" alt="قِمّة">
+  <div class="socials">
+    <a href="#contact" aria-label="فيسبوك"><i class="fa-brands fa-facebook-f"></i></a>
+    <a href="#contact" aria-label="إكس"><i class="fa-brands fa-x-twitter"></i></a>
+    <a href="#contact" aria-label="يوتيوب"><i class="fa-brands fa-youtube"></i></a>
+    <a href="#contact" aria-label="لينكدإن"><i class="fa-brands fa-linkedin-in"></i></a>
+    <a href="#contact" aria-label="إنستغرام"><i class="fa-brands fa-instagram"></i></a>
+    <a href="#contact" aria-label="تيليغرام"><i class="fa-brands fa-telegram"></i></a>
+  </div>
+  <p>© 2026 قِمّة. جميع الحقوق محفوظة.</p>
+</footer>
+</body>
+</html>
