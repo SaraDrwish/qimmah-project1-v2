@@ -284,9 +284,8 @@ header .search input {
     }
 
     .container .blog-items-container {
-        flex-direction: column;
         margin: auto;
-        justify-content: center;
+        overflow: auto;
     }
 
     .rev-item {
@@ -304,7 +303,7 @@ header .search input {
 
     .how-container {
         width: 100%;
-        flex-direction: column;
+        display: block;
     }
 
     .rev-items-container {
@@ -318,7 +317,6 @@ header .search input {
 
     .daily-items-container {
         width: 100% !important;
-        flex-direction: column;
     }
 
     .daily-item {
@@ -353,6 +351,9 @@ header .search input {
 
 /* **************** */
 
+h2 {
+    font-size: 2.26rem;
+}
 
 .about-inner-container {
     overflow: auto;
@@ -362,14 +363,19 @@ header .search input {
 }
 
 .about-item {
-    font-size: 1.6rem;
-    line-height: 2.6rem;
+    font-size: 1.1rem;
+    line-height: 1.6rem;
     float: left;
     margin: 2rem auto;
     transition: all 0.4s ease-in-out;
     width: 33%;
     text-align: center;
     transition: transform 0.3s, box-shadow 0.3s, background 0.3s;
+}
+
+.about-item h3 {
+    padding: 1rem 0;
+    font-size: 1.6rem;
 
 }
 
@@ -391,11 +397,12 @@ header .search input {
     width: 64px;
     height: 64px;
     margin: auto;
+    line-height: 64px;
+
     border-radius: 50%;
     background: #8A6552;
     color: #fff;
     font-size: 28px;
-    display: flex;
     align-items: center;
     justify-content: center;
 }
@@ -411,7 +418,7 @@ header .search input {
 
 .about-item-inner a {
     display: block;
-    font-size: 0.99rem;
+    font-size: 0.8rem;
     color: #324052;
     text-decoration: underline;
     line-height: 3.5rem;
@@ -453,15 +460,18 @@ header .search input {
 /* ******** */
 
 
-
 .blog-items-container {
-    display: flex;
+    display: block;
+    height: auto;
+    overflow: auto;
 }
 
 .blog-items-container .blog-item {
     border: 2px solid #e3d5bb;
     border-radius: 0.6rem;
-    margin: 0.6rem;
+    margin: 1.99rem;
+    float: left;
+    width: 26%;
 }
 
 h2 {
@@ -507,19 +517,18 @@ h2::after {
 
 
 .daily-items-container {
-    display: flex;
     width: 80%;
     overflow: hidden;
-    justify-content: center;
-    align-items: center;
     margin: auto;
-    text-align: center;
+    overflow: auto;
 }
 
+
 .daily-item {
-    width: 32%;
-    padding: 1rem;
-    margin: 1rem;
+    width: 20%;
+    float: left;
+    padding: 0.6rem;
+    margin: 0.6rem;
     border: 2px solid #8A6552;
     border-radius: 0.6rem;
     position: relative;
@@ -532,8 +541,7 @@ h2::after {
     position: absolute;
     right: 9%;
     top: 9%;
-    /* display: flex; */
-    flex-direction: column;
+
     transition: all 0.4s ease-in;
 
 }
@@ -546,7 +554,7 @@ h2::after {
     background: #8A6552;
     color: #fff;
     font-size: 0.8rem;
-    display: flex;
+    display: inline-block;
     align-items: center;
     justify-content: center;
 
@@ -555,7 +563,7 @@ h2::after {
 }
 
 .daily-item:hover .daily-icons {
-    display: flex;
+    display: block;
     transition: all 0.4s ease-in;
 
 }
@@ -625,7 +633,7 @@ h2::after {
     background: #4C6A8C;
     color: #F4EBDD;
     font-size: 28px;
-    display: flex;
+    display: block;
     align-items: center;
     justify-content: center;
 }
@@ -644,48 +652,122 @@ h4 {
 /* ************** */
 .how-container {
     margin: 2rem auto;
-
-    display: flex;
     justify-content: center;
     align-items: center;
+    overflow: auto;
+    transition: all 0.4s ease;
 }
 
 .how-box {
     width: 30%;
-    flex-direction: column;
-    gap: 1rem;
+    float: left;
     border-radius: 0.6rem;
     margin: 1rem;
+    position: relative;
     border: 2px solid #3f291f;
+    transition: all 0.4s ease;
+}
+
+.how-box:hover {
+    box-shadow: 4px 4px 10px #b5a096f6;
+    transform: translateY(10);
 }
 
 .imag-how-top-box {
-    background-color: #7493bb;
     border-radius: 0.6rem;
-
+    position: relative;
+    height: 14rem;
+    border-bottom: 6px solid #F4EBDD;
+    cursor: pointer;
+    transition: all 0.4s ease;
 }
 
-.how-container .how-box .imag-how-top-box img {
+.imag-how-top-box img {
     width: 100%;
-    padding: 1rem;
-    background-color: red;
+    height: 14rem;
+    border-radius: 0.6rem 0.6rem 0 0;
+    border-bottom: 4px solid #F4EBDD;
+}
+
+.hover-how-img {
+    position: absolute;
     border-radius: 0.6rem;
+    margin: auto;
+    width: 100%;
+    height: 14rem;
+    background: #7b61549f;
+    text-align: center;
+    left: 50%;
+    top: 0%;
+    padding-top: 25%;
+    transform: translateX(-50%);
+    display: none;
+    cursor: pointer;
+    transition: all 0.4s ease-in;
+}
+
+.how-box:hover .hover-how-img {
+    display: block;
+}
+
+.hover-how-img i {
+    width: 2.5rem;
+    height: 2.5rem;
+    margin: auto;
+    line-height: 2.5rem;
+    border-radius: 50%;
+    background: #e3d5bb;
+    color: #3f291f;
+    font-size: 0.8rem;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
 
 }
+
+.how-circl-mdl {
+    width: 2rem;
+    height: 2rem;
+    line-height: 1.8rem;
+    border-radius: 50%;
+    background: #8A6552;
+    color: #e3d5bb;
+    margin: auto;
+    position: absolute;
+    left: 50%;
+    bottom: -8%;
+    transform: translateX(-50%);
+    outline: #F4EBDD;
+    border: 3px solid #F4EBDD;
+}
+
+.how-circl-mdl span {
+    color: #e3d5bb;
+}
+
+.text-how-btm-box {
+    padding: 1.6rem;
+}
+
+.text-how-btm-box h5 {
+    font-size: 1.3rem;
+    margin: 0.6rem auto;
+    color: #8A6552;
+}
+
+.text-how-btm-box p {
+    height: 3.5rem;
+    overflow: hidden;
+}
+
 
 /* **************** */
 
 .servs-container {
-    /* display: flex; */
-    background-color: greenyellow;
+    background-color: rgb(243, 158, 171);
     padding: 1rem;
-    /* flex-wrap: wrap; */
     overflow: auto;
     text-align: right;
-
-    /* display:grid;
-  grid-template-columns:repeat(3, 1fr);  
-  gap: 1rem; */
 
 }
 
@@ -699,7 +781,6 @@ h4 {
 }
 
 .top-serv-box {
-    /* display: block; */
     padding: 1rem;
     background-color: violet;
     width: 100%;
@@ -805,11 +886,9 @@ h4 {
     margin: auto;
     border-radius: 50%;
     background: #3f291f;
-
+    /* float: left; */
+    display: block;
     color: #DCE5EF;
-    display: flex;
-    justify-content: center;
-    flex-direction: column;
 }
 
 
