@@ -342,6 +342,7 @@ header .search input {
     color: #DCE5EF;
     transition: all 0.4s ease-in;
     transform: scale(1);
+
 }
 
 .hero-btns-container button:hover {
@@ -642,6 +643,8 @@ h4 {
 
 /* ************** */
 .how-container {
+    margin: 2rem auto;
+
     display: flex;
     justify-content: center;
     align-items: center;
@@ -664,6 +667,150 @@ h4 {
 
 .how-container .how-box .imag-how-top-box img {
     width: 100%;
+    padding: 1rem;
+    background-color: red;
     border-radius: 0.6rem;
 
 }
+
+/* **************** */
+
+.servs-container {
+    /* display: flex; */
+    background-color: greenyellow;
+    padding: 1rem;
+    /* flex-wrap: wrap; */
+    overflow: auto;
+    text-align: right;
+
+    /* display:grid;
+  grid-template-columns:repeat(3, 1fr);  
+  gap: 1rem; */
+
+}
+
+.servs-box {
+    width: 28%;
+    background-color: #4C6A8C;
+    padding: 1rem;
+    border-radius: 0.6rem;
+    margin: 0.6rem;
+    float: right;
+}
+
+.top-serv-box {
+    /* display: block; */
+    padding: 1rem;
+    background-color: violet;
+    width: 100%;
+    overflow: auto;
+    margin-right: 0.4rem;
+}
+
+.top-serv-box * {
+    float: right;
+    margin-left: 0.6rem;
+}
+
+/* ********* */
+
+.why {
+    margin: 2rem auto;
+}
+
+.why-container {
+    overflow: auto;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    background-color: #a3a09e;
+
+}
+
+.why-container .why-box {
+    padding: 1rem;
+    float: right;
+    background-color: #ff6a1f;
+    text-align: right;
+    width: 48%;
+}
+
+.why-container h2::after {
+    text-align: right;
+    right: 2%;
+    justify-content: right;
+    left: unset;
+    transform: unset;
+}
+
+.why-container .right-why-box {
+    float: right;
+    width: 44%;
+}
+
+.why-container .right-why-box p {
+    margin-bottom: 2rem;
+}
+
+.why-container .right-why-box ul li {
+    transition: all 0.4s ease;
+
+}
+
+.why-container .right-why-box ul li:hover {
+    transition: all 0.4s ease;
+    transform: translateX(-5%);
+}
+
+.why-container .left-why-box {
+    width: 38%;
+    float: left;
+}
+
+.why-container .left-why-box img {
+    width: 100%;
+}
+
+
+/* ************** */
+
+.plans {
+    margin: 2rem auto;
+}
+
+.plans-container {
+
+    gap: 2rem;
+    background-color: beige;
+    align-items: center;
+    margin: 2rem;
+    padding: 2rem;
+    justify-content: center;
+    overflow: auto;
+}
+
+.plans-box {
+    float: left;
+    /* width: 20%; */
+    border-radius: 0.6rem;
+    border: 2px solid brown;
+    box-shadow: 1px 1px 10px black;
+    padding: 1rem;
+    margin: 1rem;
+}
+
+.paln-circl {
+    width: 5rem;
+    height: 5rem;
+    margin: auto;
+    border-radius: 50%;
+    background: #3f291f;
+
+    color: #DCE5EF;
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+}
+
+
+/* ******** */
