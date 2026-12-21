@@ -348,6 +348,49 @@ header .search input {
     .how.scrap {
         display: none;
     }
+
+    /* ******************  */
+
+    header {
+        height: auto;
+        overflow: hidden;
+        padding: 0.5rem 0;
+    }
+
+    header .logo {
+        width: 16% !important;
+        margin-right: 40% !important;
+    }
+
+    header .logo {
+        width: 12%;
+        margin-right: 0;
+    }
+
+    header .search {
+        float: left;
+        padding-top: 0.5rem;
+        margin-left: 30%;
+    }
+
+    header .search input {
+        width: 8rem;
+    }
+
+    header .header-links-container {
+        float: none;
+        clear: both;
+        width: 100%;
+        padding: 0.3rem 0;
+        text-align: center;
+    }
+
+    header .header-links-container ul li {
+        padding: 0.4rem 0.5rem;
+        font-size: 0.85rem;
+    }
+
+
 }
 
 .hero-btns-container button:nth-child(2) {
