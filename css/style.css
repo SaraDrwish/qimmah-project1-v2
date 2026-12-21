@@ -24,7 +24,6 @@ ul {
     list-style: none;
 }
 
-
 .container {
     width: 80%;
     margin: auto;
@@ -33,23 +32,19 @@ ul {
 
 /* ****************** */
 
-/* width */
 ::-webkit-scrollbar {
     width: 0.4rem;
     transition: all 0.4s ease-in;
 }
 
-/* Track */
 ::-webkit-scrollbar-track {
     background: #4C6A8C;
 }
 
-/* Handle */
 ::-webkit-scrollbar-thumb {
     background: #ECE4D9;
 }
 
-/* Handle on hover */
 ::-webkit-scrollbar-thumb:hover {
     background: #8A6552;
 }
@@ -69,7 +64,6 @@ footer {
     margin: auto;
     padding: 1rem;
 }
-
 
 footer i {
     width: 33px;
@@ -157,7 +151,6 @@ header .search {
     padding: 0.4rem;
     border: none;
     padding-top: 2%;
-
 }
 
 header .search input {
@@ -167,7 +160,6 @@ header .search input {
     background: #ECE4D9;
     opacity: 0.8;
     outline: none;
-
 }
 
 /* ****************** */
@@ -228,13 +220,6 @@ header .search input {
         float: none;
         clear: both;
     }
-
-    /* .hero-container {
-        height: auto;
-        padding: 0.4rem;
-        margin: 0;
-        width: 100%;
-    } */
 
     .hero-content {
         width: 100%;
@@ -323,9 +308,7 @@ header .search input {
         width: 100% !important;
     }
 
-
 }
-
 
 .hero-btns-container button:nth-child(2) {
     background-color: #8A6552;
@@ -340,7 +323,6 @@ header .search input {
     color: #DCE5EF;
     transition: all 0.4s ease-in;
     transform: scale(1);
-
 }
 
 .hero-btns-container button:hover {
@@ -376,7 +358,6 @@ h2 {
 .about-item h3 {
     padding: 1rem 0;
     font-size: 1.6rem;
-
 }
 
 .about-item-inner {
@@ -398,7 +379,6 @@ h2 {
     height: 64px;
     margin: auto;
     line-height: 64px;
-
     border-radius: 50%;
     background: #8A6552;
     color: #fff;
@@ -459,6 +439,11 @@ h2 {
 
 /* ******** */
 
+.blog {
+    background-color: #dce5ef9c;
+    padding: 0.9rem 0;
+    margin: 2.2rem auto 0 auto;
+}
 
 .blog-items-container {
     display: block;
@@ -512,20 +497,24 @@ h2::after {
     border-radius: 0.6rem;
 }
 
+.blog-item-bottom-content a {
+    display: block;
+    margin: 0.66rem 0;
+}
 
 /* ******************** */
 
-
 .daily-items-container {
-    width: 80%;
-    overflow: hidden;
+    /* width: 90%; */
+    /* overflow: hidden; */
     margin: auto;
     overflow: auto;
+    margin-left: 6%;
+    transition: all 0.4s ease;
 }
 
-
 .daily-item {
-    width: 20%;
+    width: 28%;
     float: left;
     padding: 0.6rem;
     margin: 0.6rem;
@@ -533,7 +522,7 @@ h2::after {
     border-radius: 0.6rem;
     position: relative;
     transition: all 0.4s ease;
-
+    overflow: auto;
 }
 
 .daily-icons {
@@ -541,44 +530,47 @@ h2::after {
     position: absolute;
     right: 9%;
     top: 9%;
-
     transition: all 0.4s ease-in;
-
 }
 
 .daily-icons i {
     width: 1.9rem;
     height: 1.9rem;
+    line-height: 1.9rem;
     margin: 0.2rem auto;
     border-radius: 50%;
     background: #8A6552;
     color: #fff;
     font-size: 0.8rem;
-    display: inline-block;
+    display: block;
     align-items: center;
-    justify-content: center;
-
     transition: all 0.4s ease-in;
+}
 
+.daily-icons i:hover {
+    background: #DCE5EF;
+    color: #8A6552;
+    cursor: pointer;
 }
 
 .daily-item:hover .daily-icons {
     display: block;
     transition: all 0.4s ease-in;
-
 }
 
 .daily-item .daily-image img {
     border-radius: 0.6rem;
 }
 
-
 .daily-item .daily-image img {
     width: 100%;
     height: 100%;
 }
 
-
+.daily-item-bottom-content {
+    height: 6.6rem;
+    padding: 0.6rem;
+}
 
 /* ************** */
 .rev {
@@ -586,7 +578,6 @@ h2::after {
     background-position: center;
     background-size: cover;
     background-repeat: no-repeat;
-    /* opacity: 88%; */
 }
 
 .rev-title {
@@ -599,16 +590,23 @@ h2::after {
     padding: 0.6rem;
     width: 80%;
     margin: auto;
+    text-align: right;
 }
 
 .rev-item {
     display: inline-block;
     vertical-align: top;
-    width: 43%;
+    width: 44%;
     background: #F4EBDD;
     margin: 1rem;
     padding: 1.5rem;
     border-radius: 0.6rem;
+    transition: all 0.4s ease-in;
+    overflow: auto;
+}
+
+.rev-item:hover {
+    transform: rotate(10);
 }
 
 .rev-icons {
@@ -616,26 +614,26 @@ h2::after {
     position: relative;
     display: inline-block;
     vertical-align: top;
-    width: 24%;
+    width: 20%;
 }
 
 .rev-item-bottom-content {
     display: inline-block;
     vertical-align: middle;
-    width: 66%;
+    width: 70%;
 }
 
 .rev-icons i {
-    width: 64px;
-    height: 64px;
+    width: 60px;
+    height: 60px;
+    line-height: 60px;
     margin: auto;
     border-radius: 50%;
     background: #4C6A8C;
     color: #F4EBDD;
-    font-size: 28px;
+    font-size: 26px;
     display: block;
-    align-items: center;
-    justify-content: center;
+    padding-right: 20%;
 }
 
 h5 {
@@ -648,8 +646,13 @@ h4 {
     font-weight: bold;
 }
 
-
 /* ************** */
+.how {
+    background: #F4EBDD;
+    padding: 1.6rem;
+    margin: 1rem auto;
+}
+
 .how-container {
     margin: 2rem auto;
     justify-content: center;
@@ -722,7 +725,6 @@ h4 {
     align-items: center;
     justify-content: center;
     cursor: pointer;
-
 }
 
 .how-circl-mdl {
@@ -760,43 +762,80 @@ h4 {
     overflow: hidden;
 }
 
-
 /* **************** */
-
 .servs-container {
-    background-color: rgb(243, 158, 171);
-    padding: 1rem;
-    overflow: auto;
+    padding: 0.6rem;
     text-align: right;
-
+    margin: auto;
+    overflow: auto;
+    transition: all 0.4s ease-in;
 }
 
 .servs-box {
-    width: 28%;
-    background-color: #4C6A8C;
-    padding: 1rem;
+    width: 29%;
+    padding: 0.99rem;
+    border: 1px solid #7B6154;
     border-radius: 0.6rem;
-    margin: 0.6rem;
+    margin: 0.99rem;
     float: right;
+    overflow: hidden;
+    transition: all 0.4s ease-in;
+    position: relative;
+}
+
+.servs-box::after {
+    position: absolute;
+    content: "";
+    right: 0;
+    top: 0;
+    width: 0;
+    height: 9rem;
+    margin: auto;
+    overflow: hidden;
+    background-color: #5c70895c;
+    border-radius: 0.6rem;
+    transition: all 0.4s ease-in;
+    z-index: 2;
+}
+
+.servs-box:hover::after {
+    width: 100%;
+}
+
+.servs-box .top-serv-box {
+    height: 2.2rem;
+    overflow: hidden;
+    width: 90%;
+}
+
+.servs-box p {
+    height: 2.9rem;
+    width: 90%;
+    overflow: hidden;
+}
+
+.servs-box:nth-child(3n+1) {
+    clear: right;
 }
 
 .top-serv-box {
-    padding: 1rem;
-    background-color: violet;
+    padding: 0.4rem;
     width: 100%;
     overflow: auto;
-    margin-right: 0.4rem;
+    margin-right: 0.3rem;
 }
 
 .top-serv-box * {
     float: right;
-    margin-left: 0.6rem;
+    margin-left: 0.4rem;
 }
 
 /* ********* */
 
 .why {
     margin: 2rem auto;
+    background-color: #F4EBDD;
+    padding: 2rem;
 }
 
 .why-container {
@@ -804,16 +843,13 @@ h4 {
     justify-content: space-between;
     align-items: center;
     padding: 1rem;
-    background-color: #a3a09e;
-
 }
 
 .why-container .why-box {
-    padding: 1rem;
+    padding: 0.4rem;
     float: right;
-    background-color: #ff6a1f;
     text-align: right;
-    width: 48%;
+    width: 55%;
 }
 
 .why-container h2::after {
@@ -826,16 +862,30 @@ h4 {
 
 .why-container .right-why-box {
     float: right;
-    width: 44%;
+    width: 88%;
+    font-size: 1.1rem;
 }
 
 .why-container .right-why-box p {
     margin-bottom: 2rem;
+    font-size: 1.2rem;
 }
 
 .why-container .right-why-box ul li {
     transition: all 0.4s ease;
+    margin: 0.45rem;
+}
 
+.why-container .right-why-box ul li i {
+    padding: 0.25rem 0.3rem;
+    background-color: #324052;
+    border-radius: 50%;
+    color: #c7d2df;
+    transition: all 0.4s ease-in;
+}
+
+.why-container .right-why-box ul li:hover i {
+    background-color: #8A6552;
 }
 
 .why-container .right-why-box ul li:hover {
@@ -844,14 +894,15 @@ h4 {
 }
 
 .why-container .left-why-box {
-    width: 38%;
+    width: 40%;
     float: left;
+    border-radius: 0.6rem;
 }
 
 .why-container .left-why-box img {
-    width: 100%;
+    width: 90%;
+    border-radius: 0.66rem;
 }
-
 
 /* ************** */
 
@@ -860,36 +911,85 @@ h4 {
 }
 
 .plans-container {
-
-    gap: 2rem;
-    background-color: beige;
     align-items: center;
     margin: 2rem;
-    padding: 2rem;
-    justify-content: center;
     overflow: auto;
+
 }
 
 .plans-box {
     float: left;
-    /* width: 20%; */
     border-radius: 0.6rem;
-    border: 2px solid brown;
-    box-shadow: 1px 1px 10px black;
+    border: 2px solid #7B6154;
     padding: 1rem;
+    width: 28%;
     margin: 1rem;
+    overflow: hidden;
+    position: relative;
+
+}
+
+.plans-box::after {
+    position: absolute;
+    content: "";
+    left: 0;
+    top: 0;
+    background: #4c6a8c68;
+    height: 0;
+    width: 100%;
+    transition: all 0.4s ease-in;
+    z-index: -1;
+}
+
+.plans-box:hover::after {
+    height: 100%;
+}
+
+.plans .rev-item-bottom-content {
+    margin: 1.6rem auto;
 }
 
 .paln-circl {
-    width: 5rem;
-    height: 5rem;
-    margin: auto;
+    width: 8rem;
+    height: 8rem;
+    padding-top: 14%;
+    line-height: 2rem;
+    margin: 1rem auto;
     border-radius: 50%;
-    background: #3f291f;
-    /* float: left; */
+    background: #5e42358a;
     display: block;
     color: #DCE5EF;
+    z-index: 11;
 }
 
+.plans-box p {
+    height: 4rem;
+}
+
+.plans-box span {
+    color: #4C6A8C;
+    font-weight: 0.8rem;
+    display: block;
+    margin: 0;
+    padding: 0;
+}
+
+.plans button {
+    border-radius: 0.6rem;
+    padding: 0.6rem 1.6rem;
+    background-color: #f5f7fabf;
+    border: 2px solid #8A6552;
+    transition: all 0.4s ease-in;
+    margin: 1rem;
+    z-index: 1;
+}
+
+.plans button:hover {
+    background-color: #7b6154d7;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    z-index: 1;
+}
 
 /* ******** */
