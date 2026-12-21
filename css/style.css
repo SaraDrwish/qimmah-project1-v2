@@ -308,6 +308,41 @@ header .search input {
         width: 100% !important;
     }
 
+    .how-box {
+        margin: 0.2rem 0 !important;
+    }
+
+    .servs-box {
+        width: 90% !important;
+    }
+
+    .why-container .why-box {
+        float: unset !important;
+        display: block !important;
+        width: 90% !important;
+    }
+
+    .why-container img,
+    .left-why-box,
+    .left-why-box img {
+        width: 100% !important;
+        margin-top: 1rem;
+    }
+
+    .plans-box {
+        width: 90% !important;
+        display: block !important;
+        float: unset !important;
+        overflow: hidden !important;
+    }
+
+    .daily-item,
+    .blog-item {
+        width: 98% !important;
+        margin: 1rem auto !important;
+        margin-left: unset !important;
+        float: unset !important;
+    }
 }
 
 .hero-btns-container button:nth-child(2) {
