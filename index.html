@@ -22,48 +22,37 @@
     <header>
         <div class="container">
             <div class="logo">
-                <img src="./images/qimma-icon.png" alt="logo">
+                <a href="#home"> <img src="./images/qimma-icon.png" alt="logo"> </a>
             </div>
             <div class="header-links-container">
                 <ul>
-                    <a href="#">
-                        <li> الرئيسية </li>
-                    </a>
-                    <a href="#">
-                        <li> من نحن </li>
-                    </a>
-                    <a href="#">
-                        <li> خدماتنا </li>
-                    </a>
-                    <a href="#">
-                        <li> لوحاتنا </li>
-                    </a>
-                    <a href="#">
-                        <li> لماذا قمة </li>
-                    </a>
-                    <a href="#">
-                        <li> الباقات </li>
-                    </a>
-                    <a href="#">
-                        <li> يومك </li>
-                    </a>
-                    <a href="#">
-                        <li> مدونة </li>
-                    </a>
-                    <a href="#">
-                        <li> تواصل معنا </li>
-                    </a>
+                    <li> <a href="#home"> الرئيسية </a> </li>
+                    <li> <a href="#about"> من نحن </a></li>
+                    <li> <a href="#servs"> خدماتنا </a> </li>
+                    <li> <a href="#why"> لماذا قمة </a> </li>
+                    <li> <a href="#plans"> الباقات </a> </li>
+                    <li> <a href="#daily">يومك </a> </li>
+                    <li class="blog-menu">
+                        <a href="#blog"> مدونة <i class="fa-solid fa-chevron-down arrow"></i> </a>
+                        <ul class="sub-menu">
+                            <li><a href="#"> مقال 1</a></li>
+                            <li><a href="#"> مقال 2 </a></li>
+                            <li><a href="#"> مقال 3 </a></li>
+                        </ul>
+                    </li>
+                    <li> <a href="#contact"> تواصل معنا </a> </li>
                 </ul>
 
             </div>
             <div class="search">
+                <i class="fa-solid fa-magnifying-glass"></i>
                 <input type="text" placeholder="ابحث...">
             </div>
 
         </div> <!-- end header container -->
     </header>
 
-    <section class="hero">
+    <section class="hero" id="home">
         <div class="hero-container ">
             <div class="hero-content scrap">
                 <h1>طريقك نحو القمة يبدأ بخطوات صغيرة</h1>
@@ -78,7 +67,9 @@
         </div> <!-- end hero-container tag -->
     </section>
 
-    <section class="about">
+    <!-- ___________________________________________________________________ -->
+
+    <section class="about" id="about">
         <div class="container">
             <h2> أهلا بك في قمة </h2>
             <div class="about-inner-container">
@@ -120,17 +111,11 @@
         </div>
     </section>
 
-    <section>
-        <div class="container">
-
-        </div>
-    </section>
-
 
     <!-- ___________________________________________________________________ -->
 
 
-    <section class="how scrap">
+    <section class="how scrap" id="how">
 
         <div class="container">
             <h2>كيف تعمل قمة؟</h2>
@@ -152,7 +137,6 @@
                         <p>ابدأ بهدف واحد واضح لهذا العام، بجملة بسيطة تعبّر عمّا تريد الوصول إليه.</p>
                     </div> <!-- end text-how-btm-box -->
                 </div> <!-- end how-box-->
-
 
                 <div class="how-box">
                     <div class="imag-how-top-box">
@@ -208,7 +192,6 @@
                     </div> <!-- end text-how-btm-box -->
                 </div> <!-- end how-box-->
 
-
                 <div class="how-box">
                     <div class="imag-how-top-box">
                         <img src="./images/gallery-1-morning-adhkar.png" alt="img1 how">
@@ -245,18 +228,16 @@
                     </div> <!-- end text-how-btm-box -->
                 </div> <!-- end how-box-->
 
-
             </div> <!-- end how-container -->
         </div> <!-- end container -->
 
     </section>
 
 
-
     <!-- ___________________________________________________________________ -->
 
 
-    <section class="servs">
+    <section class="servs" id="servs">
 
         <div class="container">
             <h2> ماذا تقدم قمة؟</h2>
@@ -293,7 +274,7 @@
                         <i class="fa-regular fa-calendar"></i>
                         <h3>تنظيم الوقت </h3>
                     </div>
-                    <p>وزّع مهامك بين الصباح والمساء وأيام الأسبوع بوضوح. </p>
+                    <p> وزّع مهامك على أوقات يومك </p>
 
                 </div> <!-- end servs-box-->
 
@@ -323,7 +304,7 @@
     <!-- ___________________________________________________________________ -->
 
 
-    <section class="why scrap">
+    <section class="why scrap" id="why">
 
         <div class="container">
             <div class="why-container">
@@ -364,7 +345,7 @@
 
     <!-- ___________________________________________________________________ -->
 
-    <section class="plans">
+    <section class="plans" id="plans">
 
         <div class="container">
             <h2> الباقات </h2>
@@ -375,9 +356,13 @@
                         <span>0</span>
                         <span>مجانا</span>
                     </div>
-                    <p>هدف واحد نشط
-                        عبارات تحفيزية يومية
-                        أذكار وورد يومي</p>
+                    <!-- <p> -->
+                    <ul>
+                        <li> أذكار وورد يومي</li>
+                        <li> هدف واحد نشط </li>
+                        <li> عبارات تحفيزية يومية </li>
+                    </ul>
+                    <!-- </p> -->
                     <button>ابدا مجانا</button>
 
                 </div> <!-- end plans-box-->
@@ -388,10 +373,17 @@
                         <span>150</span>
                         <span>شهري</span>
                     </div>
-                    <p>أهداف متعددة
+                    <!-- <p> 
+                        أهداف متعددة
                         جدول تنظيم الوقت
                         متابعة التقدم
-                    </p>
+                    </p> -->
+                    <ul>
+                        <li> أهداف متعددة </li>
+                        <li> جدول تنظيم الوقت </li>
+                        <li> متابعة التقدم </li>
+                    </ul>
+
                     <button>اشترك الان </button>
 
                 </div> <!-- end plans-box-->
@@ -402,11 +394,16 @@
                         <span>1400</span>
                         <span>سنوي</span>
                     </div>
-                    <p>كل مزايا المثابرة
-                        قوالب قابلة للطباعة
-                        مراجعة شهرية للخطة
 
-                    </p>
+                    <!-- <p> -->
+                    <ul>
+                        <li> مراجعة شهرية للخطة </li>
+                        <li> قوالب قابلة للطباعة </li>
+                        <li>كل مزايا المثابرة</li>
+                    </ul>
+
+
+                    <!-- </p> -->
                     <button>اشترك الان </button>
 
                 </div> <!-- end plans-box-->
@@ -422,7 +419,7 @@
     <section class="rev">
         <div class="container">
             <div class="rev-title">
-                <h2> محطات يومك مع قمة</h2>
+                <!-- <h2> محطات يومك مع قمة</h2> -->
             </div> <!-- -end rev title- -->
             <div class="rev-items-container">
                 <div class="rev-item paper">
@@ -462,7 +459,7 @@
     <!-- --  ------------------------------------------------    -->
 
 
-    <section class="daily ">
+    <section class="daily " id="daily">
         <div class="container ">
             <div class="daily-title">
                 <h2> محطات يومك مع قمة</h2>
@@ -527,7 +524,7 @@
 
     <!-- ___________________________________________________________________ -->
 
-    <section class="blog">
+    <section class="blog" id="blog">
         <div class="container">
             <div class="blog-title">
                 <h2> مقالاتنا</h2>
@@ -597,7 +594,7 @@
             <div class="footer-logo">
                 <img src="./images/qimma-icon.png" alt="footerlogo" width="66px" height="66px">
             </div>
-            <div class="social">
+            <div class="social" id="contact">
                 <i class="fa-brands fa-instagram"></i>
                 <i class="fa-brands fa-facebook-f"></i>
                 <i class="fa-brands fa-tiktok"></i>
