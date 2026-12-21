@@ -337,11 +337,16 @@ header .search input {
     }
 
     .daily-item,
-    .blog-item {
+    .blog-item,
+    .plans-container {
         width: 98% !important;
         margin: 1rem auto !important;
         margin-left: unset !important;
         float: unset !important;
+    }
+
+    .how.scrap {
+        display: none;
     }
 }
 
